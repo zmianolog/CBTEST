@@ -133,6 +133,12 @@
     $("licznik-wybranych").textContent = "wybrano " + n + " z " + w;
     $("komunikat").textContent = "";
     odswiezInfoBledy();
+    odswiezWszystkie();
+  }
+  function odswiezWszystkie() {
+    var w = wybrane(), t = document.querySelector("#tryb input:checked"), n = 0;
+    w.forEach(function (k) { n += t && t.value === "bledy" ? bank[k].filter(function (p) { return jestBledem(p.id); }).length : bank[k].length; });
+    $("dl-wszystkie").textContent = w.length ? "Wszystkie (" + n + ")" : "Wszystkie";
   }
   function ustawWszystkie(v) {
     Object.keys(bank).forEach(function (k) { wybor[k] = v; });
@@ -146,8 +152,9 @@
     wybor = {};
     (ust.przedmioty || []).forEach(function (k) { if (bank[k]) wybor[k] = true; });
     rysujKafelki();
-    if (ust.dlugosc) { var r = document.querySelector('#dlugosc input[value="' + ust.dlugosc + '"]'); if (r) r.checked = true; }
+    if (ust.dlugosc !== undefined) { var r = document.querySelector('#dlugosc input[value="' + ust.dlugosc + '"]'); if (r) r.checked = true; }
     if (ust.tryb) { var t = document.querySelector('#tryb input[value="' + ust.tryb + '"]'); if (t) t.checked = true; }
+    odswiezWszystkie();
     rysujPostep();
     pokaz("ekran-start");
   }
@@ -195,7 +202,7 @@
         if (!pula.length) { $("komunikat").textContent = "Brak błędów do powtórki w wybranych przedmiotach. Wybierz tryb „Wszystkie pytania”."; return; }
       }
     }
-    var pytania = pulaWymuszona ? tasuj(pula) : losujWazone(pula, dl);
+    var pytania = pulaWymuszona ? tasuj(pula) : losujWazone(pula, dl || pula.length);
     seria = { pytania: pytania.map(function (p) { return { p: p, kolejnosc: tasuj([0, 1, 2, 3]), wybor: null }; }), i: 0 };
     pokaz("ekran-pytanie");
     stanMiernika();
@@ -360,7 +367,7 @@
     stat = wczytaj(KLUCZ_STAT, {});
     $("zaznacz-wszystkie").addEventListener("click", function () { ustawWszystkie(true); });
     $("odznacz-wszystkie").addEventListener("click", function () { ustawWszystkie(false); });
-    $("tryb").addEventListener("change", function () { $("komunikat").textContent = ""; });
+    $("tryb").addEventListener("change", function () { $("komunikat").textContent = ""; odswiezWszystkie(); });
     $("start").addEventListener("click", function () { startSerii(null); });
     $("dalej").addEventListener("click", dalej);
     $("zakoncz").addEventListener("click", podsumowanie);

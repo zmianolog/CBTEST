@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#f6f1ea" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121617" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 <script>
   (function () {
     try { var t = localStorage.getItem("cbt-motyw"); if (t) document.documentElement.setAttribute("data-motyw", t); } catch (e) {}
@@ -48,8 +48,9 @@
         <h2>Długość serii</h2>
         <div class="segment" id="dlugosc" role="radiogroup" aria-label="Długość serii">
           <label><input type="radio" name="dl" value="10" checked><span>10</span></label>
-          <label><input type="radio" name="dl" value="20"><span>20</span></label>
-          <label><input type="radio" name="dl" value="40"><span>40</span></label>
+          <label><input type="radio" name="dl" value="25"><span>25</span></label>
+          <label><input type="radio" name="dl" value="50"><span>50</span></label>
+          <label><input type="radio" name="dl" value="0"><span id="dl-wszystkie">Wszystkie</span></label>
         </div>
       </div>
       <div>
@@ -133,18 +134,18 @@
 </dialog>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-<script src="app.js?v=2"></script>
-<script src="dane/Afekt.js?v=2"></script>
-<script src="dane/Diagn.js?v=2"></script>
-<script src="dane/Konc.js?v=2"></script>
-<script src="dane/OCD.js?v=2"></script>
-<script src="dane/PTSD.js?v=2"></script>
-<script src="dane/Relaks.js?v=2"></script>
-<script src="dane/Schizo.js?v=2"></script>
-<script src="dane/Seks.js?v=2"></script>
-<script src="dane/Somat.js?v=2"></script>
-<script src="dane/Superw.js?v=2"></script>
-<script src="dane/ZabOdz.js?v=2"></script>
+<script src="app.js?v=3"></script>
+<script src="dane/Afekt.js?v=3"></script>
+<script src="dane/Diagn.js?v=3"></script>
+<script src="dane/Konc.js?v=3"></script>
+<script src="dane/OCD.js?v=3"></script>
+<script src="dane/PTSD.js?v=3"></script>
+<script src="dane/Relaks.js?v=3"></script>
+<script src="dane/Schizo.js?v=3"></script>
+<script src="dane/Seks.js?v=3"></script>
+<script src="dane/Somat.js?v=3"></script>
+<script src="dane/Superw.js?v=3"></script>
+<script src="dane/ZabOdz.js?v=3"></script>
 <script>CBT.start();</script>
 </body>
 </html>

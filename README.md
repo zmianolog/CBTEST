@@ -5,7 +5,7 @@ Statyczny test jednokrotnego wyboru (4 odpowiedzi, 1 poprawna) do powtórki mate
 ## Co potrafi
 
 - 11 przedmiotów, łącznie 590 pytań (Afekt 60, Diagn 55, Konc 40, OCD 60, PTSD 60, Relaks 55, Schizo 54, Seks 60, Somat 60, Superw 26, ZabOdz 60). Można wybrać jeden przedmiot, kilka albo wszystkie; pytania z zaznaczonych przedmiotów są mieszane.
-- Seria 10, 20 lub 40 pytań. Serię można przerwać przyciskiem „Zakończ serię”.
+- Seria 10, 25 lub 50 pytań albo „Wszystkie” (cała pula zaznaczonych przedmiotów; liczba pytań widoczna na przycisku). Serię można przerwać przyciskiem „Zakończ serię”.
 - Po każdej odpowiedzi: dobrze/źle, krótkie wyjaśnienie i źródło (nazwa pliku z materiałów).
 - Podsumowanie serii: wynik łączny, wynik dla każdego przedmiotu i lista pytań do powtórki.
 - Pytania, na które odpowiedziano błędnie, wracają częściej, a dobrze opanowane rzadziej.
