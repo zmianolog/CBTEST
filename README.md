@@ -4,9 +4,9 @@ Statyczny test jednokrotnego wyboru (4 odpowiedzi, 1 poprawna) do powtórki mate
 
 ## Co potrafi
 
-- 11 przedmiotów, łącznie ok. 390 pytań. Można wybrać jeden przedmiot, kilka albo wszystkie; pytania z zaznaczonych przedmiotów są mieszane.
+- 11 przedmiotów, łącznie 590 pytań (Afekt 60, Diagn 55, Konc 40, OCD 60, PTSD 60, Relaks 55, Schizo 54, Seks 60, Somat 60, Superw 26, ZabOdz 60). Można wybrać jeden przedmiot, kilka albo wszystkie; pytania z zaznaczonych przedmiotów są mieszane.
 - Seria 10, 20 lub 40 pytań. Serię można przerwać przyciskiem „Zakończ serię”.
-- Po każdej odpowiedzi: dobrze/źle, krótkie wyjaśnienie i źródło (nazwa pliku z materiałów albo link).
+- Po każdej odpowiedzi: dobrze/źle, krótkie wyjaśnienie i źródło (nazwa pliku z materiałów).
 - Podsumowanie serii: wynik łączny, wynik dla każdego przedmiotu i lista pytań do powtórki.
 - Pytania, na które odpowiedziano błędnie, wracają częściej, a dobrze opanowane rzadziej.
 - Tryb „Tylko moje błędy”: pytania, na które ostatnia odpowiedź była błędna.
@@ -20,7 +20,7 @@ Statyczny test jednokrotnego wyboru (4 odpowiedzi, 1 poprawna) do powtórki mate
 
 ## Uruchomienie lokalne
 
-Otwórz `index.html` w przeglądarce (dwuklik). Wszystko działa także bez internetu, poza linkami do źródeł zewnętrznych.
+Otwórz `index.html` w przeglądarce (dwuklik). Wszystko działa także bez internetu.
 
 ## Publikacja na GitHub Pages
 
@@ -71,4 +71,4 @@ CBT.dodaj("OCD", [
 
 ## Źródła pytań
 
-Większość pytań powstała na podstawie materiałów z kursu (źródłem jest nazwa pliku). Pytania o numerach 101 i wyższych w przedmiotach Superw i Konc uzupełniono ze źródeł internetowych (Beck Institute, artykuły Padesky, „Cognitive Behaviour Therapist” – Cambridge), bo materiał z zajęć był tam skąpy; źródłem jest wtedy link.
+Wszystkie pytania powstały wyłącznie na podstawie materiałów z kursu; źródłem jest nazwa pliku. Liczba pytań w przedmiocie zależy od objętości materiału: Superw i Konc mają go najmniej, więc mają mniej pytań.
