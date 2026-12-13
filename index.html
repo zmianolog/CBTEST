@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CBTEST · test wiedzy CBT</title>
+<meta name="description" content="CBTEST: test wiedzy z terapii poznawczo-behawioralnej.">
+<meta name="theme-color" content="#f6f1ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121617" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script>
+  (function () {
+    try { var t = localStorage.getItem("cbt-motyw"); if (t) document.documentElement.setAttribute("data-motyw", t); } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<header class="gora" id="gora">
+  <a href="#" id="logo" class="logo" aria-label="CBTEST, strona startowa"><svg id="miernik" class="miernik" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><defs><linearGradient id="miernik-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--akcent-2)"/><stop offset="1" style="stop-color:var(--akcent)"/></linearGradient></defs><g class="mozg"><path fill="url(#miernik-g)" d="M30 82c-12 0-20-9-18-20-6-6-4-17 4-20 0-11 10-18 20-15 4-9 16-12 24-6 8-6 20-3 24 6 10-3 20 4 20 15 8 3 10 14 4 20 2 11-6 20-18 20H70l-6 14c-1 2-4 2-4 0V82z"/></g><path d="M38 70a22 22 0 0 1 44 0" fill="none" stroke="#fff" stroke-width="5" opacity=".9"/><path class="seg" d="M26.03 68.64 A34 34 0 0 1 29.90 54.19" stroke="#b8352b" stroke-width="7" fill="none"/><path class="seg" d="M31.26 51.84 A34 34 0 0 1 41.84 41.26" stroke="#d0632f" stroke-width="7" fill="none"/><path class="seg" d="M44.19 39.90 A34 34 0 0 1 58.64 36.03" stroke="#d9a03a" stroke-width="7" fill="none"/><path class="seg" d="M61.36 36.03 A34 34 0 0 1 75.81 39.90" stroke="#8fae52" stroke-width="7" fill="none"/><path class="seg" d="M78.16 41.26 A34 34 0 0 1 88.74 51.84" stroke="#3f9a6a" stroke-width="7" fill="none"/><path class="seg" d="M90.10 54.19 A34 34 0 0 1 93.97 68.64" stroke="#1d7a4e" stroke-width="7" fill="none"/><g class="wskazowka"><line x1="60" y1="70" x2="60" y2="46" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><circle cx="60" cy="70" r="5" fill="#fff"/></g></svg><span class="logo-tekst">CBT<span>EST</span></span></a>
+  <button id="przelacz-motyw" class="ikona" type="button" aria-label="Przełącz tryb jasny lub ciemny" title="Tryb jasny / ciemny">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18V4a8 8 0 0 1 0 16Z"/></svg>
+  </button>
+</header>
+
+<main id="app">
+  <!-- START -->
+  <section id="ekran-start" class="ekran" aria-labelledby="t-start">
+    <div class="hero">
+      <h1 id="t-start">Sprawdź, co już wiesz</h1>
+      <p>Wybierz przedmioty, długość serii i zaczynaj. Pytania, na których się mylisz, wracają częściej.</p>
+    </div>
+
+    <div class="karta">
+      <div class="naglowek-sekcji">
+        <h2>Przedmioty</h2>
+        <span id="licznik-wybranych" class="licznik-wybranych" aria-live="polite"></span>
+      </div>
+      <div class="przyciski-zaznaczania">
+        <button type="button" id="zaznacz-wszystkie" class="przycisk obrys maly">Zaznacz wszystkie</button>
+        <button type="button" id="odznacz-wszystkie" class="przycisk obrys maly">Odznacz wszystkie</button>
+      </div>
+      <div id="lista-przedmiotow" class="kafelki" role="group" aria-label="Przedmioty"></div>
+    </div>
+
+    <div class="karta ustawienia">
+      <div>
+        <h2>Długość serii</h2>
+        <div class="segment" id="dlugosc" role="radiogroup" aria-label="Długość serii">
+          <label><input type="radio" name="dl" value="10" checked><span>10</span></label>
+          <label><input type="radio" name="dl" value="20"><span>20</span></label>
+          <label><input type="radio" name="dl" value="40"><span>40</span></label>
+        </div>
+      </div>
+      <div>
+        <h2>Tryb</h2>
+        <div class="segment" id="tryb" role="radiogroup" aria-label="Tryb">
+          <label><input type="radio" name="tryb" value="wszystkie" checked><span>Wszystkie pytania</span></label>
+          <label><input type="radio" name="tryb" value="bledy"><span>Tylko moje błędy</span></label>
+        </div>
+        <p class="podpowiedz" id="info-bledy"></p>
+      </div>
+    </div>
+
+    <p class="blad" id="komunikat" role="alert"></p>
+    <button type="button" id="start" class="przycisk glowny duzy">Rozpocznij serię <span aria-hidden="true">→</span></button>
+
+    <div class="karta postep">
+      <h2>Mój postęp</h2>
+      <div id="tabela-postepu"></div>
+      <div class="akcje-postepu">
+        <button type="button" id="eksport" class="przycisk obrys maly">Eksportuj do pliku</button>
+        <button type="button" id="import" class="przycisk obrys maly">Importuj z pliku</button>
+        <button type="button" id="reset" class="przycisk niebezp maly">Wyczyść wyniki</button>
+        <input type="file" id="plik-importu" accept="application/json,.json" hidden>
+      </div>
+      <p class="podpowiedz">Postęp zapisuje się tylko w tej przeglądarce. Plik eksportu pozwala przenieść go na inne urządzenie albo zachować kopię.</p>
+    </div>
+  </section>
+
+  <!-- PYTANIE -->
+  <section id="ekran-pytanie" class="ekran" hidden aria-label="Pytanie">
+    <div class="pasek-serii">
+      <span id="etykieta-przedmiotu" class="chip"></span>
+      <span id="licznik" class="licznik"></span>
+      <button type="button" id="zakoncz" class="przycisk tekst maly">Zakończ</button>
+    </div>
+    <div class="postep-pasek" aria-hidden="true"><div id="postep-wypelnienie"></div></div>
+
+    <div id="karta-pytania" class="karta karta-pytania">
+      <h2 id="tresc-pytania" class="pytanie"></h2>
+      <ol id="odpowiedzi" class="odpowiedzi"></ol>
+      <div id="informacja" class="informacja" hidden aria-live="polite">
+        <p id="werdykt" class="werdykt"></p>
+        <p id="wyjasnienie" class="wyjasnienie"></p>
+        <p class="zrodlo"><span>Źródło:</span> <span id="zrodlo"></span></p>
+      </div>
+    </div>
+    <button type="button" id="dalej" class="przycisk glowny duzy" hidden>Dalej <span aria-hidden="true">→</span></button>
+  </section>
+
+  <!-- PODSUMOWANIE -->
+  <section id="ekran-podsumowanie" class="ekran" hidden aria-labelledby="t-pods">
+    <div class="karta wynik-karta">
+      <h2 id="t-pods">Podsumowanie serii</h2>
+      <div class="wynik">
+        <span id="wynik-proc" class="wynik-proc">0%</span>
+        <span id="wynik-laczny" class="wynik-opis"></span>
+      </div>
+      <div id="paski-przedmiotow" class="paski"></div>
+    </div>
+    <div id="lista-bledow"></div>
+    <div class="akcje">
+      <button type="button" id="powtorz-bledy" class="przycisk obrys duzy">Powtórz błędy z tej serii</button>
+      <button type="button" id="nowa-seria" class="przycisk glowny duzy">Nowa seria</button>
+    </div>
+  </section>
+</main>
+
+<footer class="stopka">
+  <p>CBTEST · na komputerze: klawisze 1–4 wybierają odpowiedź, Enter przechodzi dalej.</p>
+</footer>
+
+<dialog id="okno" class="okno" aria-labelledby="okno-tytul">
+  <form method="dialog">
+    <h2 id="okno-tytul"></h2>
+    <p id="okno-tresc"></p>
+    <div class="okno-akcje">
+      <button value="anuluj" class="przycisk obrys">Anuluj</button>
+      <button value="ok" id="okno-ok" class="przycisk niebezp">OK</button>
+    </div>
+  </form>
+</dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+<script src="dane/Afekt.js"></script>
+<script src="dane/Diagn.js"></script>
+<script src="dane/Konc.js"></script>
+<script src="dane/OCD.js"></script>
+<script src="dane/PTSD.js"></script>
+<script src="dane/Relaks.js"></script>
+<script src="dane/Schizo.js"></script>
+<script src="dane/Seks.js"></script>
+<script src="dane/Somat.js"></script>
+<script src="dane/Superw.js"></script>
+<script src="dane/ZabOdz.js"></script>
+<script>CBT.start();</script>
+</body>
+</html>
