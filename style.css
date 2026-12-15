@@ -81,11 +81,28 @@ h1, h2, h3 { line-height: 1.25; }
 .miernik .seg { opacity: .35; transition: opacity .4s; }
 .miernik .seg.on { opacity: 1; }
 .miernik .mozg { transform-origin: 50% 60%; animation: unoszenie 3.5s ease-in-out infinite; }
-.miernik.puls { animation: miernik-puls .5s cubic-bezier(.34,1.56,.64,1); }
-.miernik.drgniecie { animation: miernik-drg .4s; }
+/* reakcja na odpowiedź: dobra = uśmiech + gwiazdki, zła = smutna mina + pioruny (bez czerwieni i potrząsania) */
+.miernik .cialo { transform-origin: 60px 96px; }
+.miernik .mina > g, .miernik .gwiazdki path, .miernik .pioruny path { opacity: 0; }
+.miernik .gwiazdki path, .miernik .pioruny path { transform-box: fill-box; transform-origin: center; }
+.miernik .gwiazdki { fill: #d9a03a; }
+.miernik .pioruny { fill: var(--tekst-2); }
+.miernik.radosc .cialo { animation: miernik-radosc .7s cubic-bezier(.34,1.56,.64,1); }
+.miernik.radosc .mina .radosc { animation: miernik-mina 1.6s ease; }
+.miernik.radosc .gwiazdki path { animation: miernik-gwiazdki 1.4s ease-out both; }
+.miernik.smutek .cialo { animation: miernik-smutek 1.9s ease-in-out; }
+.miernik.smutek .mina .smutek { animation: miernik-mina 1.9s ease; }
+.miernik.smutek .pioruny path { animation: miernik-pioruny 1.6s ease-out both; }
 @keyframes unoszenie { 50% { transform: translateY(-2px) scale(1.015); } }
-@keyframes miernik-puls { 40% { transform: scale(1.12); } }
-@keyframes miernik-drg { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+@keyframes miernik-radosc { 40% { transform: translateY(-4px) scale(1.05); } }
+@keyframes miernik-smutek { 25%, 70% { transform: rotate(-5deg) translateY(2px); } }
+@keyframes miernik-mina { 0% { opacity: 0; transform: translateY(2px); } 12%, 82% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes miernik-gwiazdki { 0% { opacity: 0; transform: scale(0) rotate(-40deg); } 25% { opacity: 1; transform: scale(1.15) rotate(0); } 70% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(.7) translateY(-4px); } }
+@keyframes miernik-pioruny { 0% { opacity: 0; transform: translateY(-5px); } 12% { opacity: 1; transform: none; } 20% { opacity: .4; } 28%, 70% { opacity: 1; } 100% { opacity: 0; transform: translateY(2px); } }
+/* bez ruchu: mina, gwiazdki i pioruny pojawiają się na chwilę statycznie */
+.miernik.bez-ruchu .mina > g, .miernik.bez-ruchu .gwiazdki path, .miernik.bez-ruchu .pioruny path { animation: none !important; }
+.miernik.bez-ruchu.radosc .mina .radosc, .miernik.bez-ruchu.radosc .gwiazdki path,
+.miernik.bez-ruchu.smutek .mina .smutek, .miernik.bez-ruchu.smutek .pioruny path { opacity: 1; }
 .ikona {
   width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--karta); color: var(--tekst);
   box-shadow: var(--cien); display: inline-flex; align-items: center; justify-content: center;

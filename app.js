@@ -74,9 +74,12 @@
     ustawMiernik(odp, ok, seria.pytania.length);
   }
   function efektMiernika(dobrze) {
-    var m = $("miernik"); if (!m || malyRuch) return;
-    m.classList.remove("puls", "drgniecie"); void m.getBoundingClientRect();
-    m.classList.add(dobrze ? "puls" : "drgniecie");
+    var m = $("miernik"); if (!m) return;
+    clearTimeout(efektMiernika.t);
+    m.classList.remove("radosc", "smutek"); void m.getBoundingClientRect();
+    m.classList.toggle("bez-ruchu", malyRuch);
+    m.classList.add(dobrze ? "radosc" : "smutek");
+    efektMiernika.t = setTimeout(function () { m.classList.remove("radosc", "smutek"); }, dobrze ? 1700 : 2100);
   }
 
   function pokaz(ekran) {
