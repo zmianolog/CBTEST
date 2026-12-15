@@ -14,7 +14,14 @@
     Seks:   { nazwa: "Zaburzenia seksualne", skrot: "SEKS" },
     Somat:  { nazwa: "Zaburzenia somatyczne i dysocjacyjne", skrot: "SOMAT" },
     Superw: { nazwa: "Superwizja i techniki ugruntowania", skrot: "SUPER" },
-    ZabOdz: { nazwa: "Zaburzenia odżywiania", skrot: "ED" }
+    ZabOdz: { nazwa: "Zaburzenia odżywiania", skrot: "ED" },
+    Wstep:  { nazwa: "Wstęp do CBT", skrot: "WSTĘP" },
+    TPozn:  { nazwa: "Techniki poznawcze", skrot: "POZN" },
+    TBeh:   { nazwa: "Techniki behawioralne i eksperyment behawioralny", skrot: "BEHAW" },
+    Grupa:  { nazwa: "Terapia grupowa", skrot: "GRUPA" },
+    Lek:    { nazwa: "Lęk: GAD, panika, fobie proste i fobia społeczna", skrot: "LĘK" },
+    Psychopat: { nazwa: "Psychopatologia", skrot: "PATO" },
+    Dzieci: { nazwa: "CBT dzieci i młodzieży", skrot: "DZIECI" }
   };
   var KLUCZ_STAT = "cbt-statystyki-v1";
   var KLUCZ_USTAW = "cbt-ustawienia-v1";
@@ -104,9 +111,16 @@
     if (s.ok < s.n) w += 0.5;
     return Math.max(w, 0.15);
   }
+  // Dobór do serii (twarda kolejność grup): 1) ostatnio błędne, 2) jeszcze niewidziane,
+  // 3) opanowane — dopiero gdy dwóch pierwszych grup zabraknie; wśród opanowanych
+  // najpierw te słabiej utrwalone (waga). W obrębie grup 1 i 2 kolejność losowa.
+  function grupa(id) { var s = stat[id]; if (!s || !s.n) return 1; return s.ostatnia === false ? 0 : 2; }
   function losujWazone(pula, ile) {
-    return pula.map(function (p) { return { p: p, k: Math.pow(Math.random(), 1 / waga(p.id)) }; })
-      .sort(function (a, b) { return b.k - a.k; }).slice(0, ile).map(function (x) { return x.p; });
+    var wybrane = pula.map(function (p) {
+      var g = grupa(p.id);
+      return { p: p, g: g, k: g === 2 ? Math.pow(Math.random(), 1 / waga(p.id)) : Math.random() };
+    }).sort(function (a, b) { return a.g - b.g || b.k - a.k; }).slice(0, ile).map(function (x) { return x.p; });
+    return tasuj(wybrane); // kolejność wyświetlania wymieszana, żeby błędne nie szły zawsze na początku
   }
 
   // ---------- ekran startowy ----------

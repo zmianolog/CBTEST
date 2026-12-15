@@ -4,11 +4,11 @@ Statyczny test jednokrotnego wyboru (4 odpowiedzi, 1 poprawna) do powtórki mate
 
 ## Co potrafi
 
-- 11 przedmiotów, łącznie 590 pytań (Afekt 60, Diagn 55, Konc 40, OCD 60, PTSD 60, Relaks 55, Schizo 54, Seks 60, Somat 60, Superw 26, ZabOdz 60). Można wybrać jeden przedmiot, kilka albo wszystkie; pytania z zaznaczonych przedmiotów są mieszane.
+- 18 przedmiotów, łącznie 971 pytań (Afekt 80, Diagn 55, Dzieci 60, Grupa 26, Konc 40, Lek 54, OCD 60, PTSD 80, Psychopat 45, Relaks 60, Schizo 54, Seks 60, Somat 60, Superw 26, TBeh 44, TPozn 50, Wstep 57, ZabOdz 60). Można wybrać jeden przedmiot, kilka albo wszystkie; pytania z zaznaczonych przedmiotów są mieszane.
 - Seria 10, 25 lub 50 pytań albo „Wszystkie” (cała pula zaznaczonych przedmiotów; liczba pytań widoczna na przycisku). Serię można przerwać przyciskiem „Zakończ serię”.
 - Po każdej odpowiedzi: dobrze/źle, krótkie wyjaśnienie i źródło (nazwa pliku z materiałów).
 - Podsumowanie serii: wynik łączny, wynik dla każdego przedmiotu i lista pytań do powtórki.
-- Pytania, na które odpowiedziano błędnie, wracają częściej, a dobrze opanowane rzadziej.
+- Dobór pytań do serii: najpierw pytania z ostatnią błędną odpowiedzią, potem jeszcze niewidziane, a opanowane dopiero, gdy tamtych zabraknie (wśród nich częściej te z gorszą historią). Wybrany zestaw jest potem tasowany.
 - Tryb „Tylko moje błędy”: pytania, na które ostatnia odpowiedź była błędna.
 - Postęp zapisuje się w przeglądarce (localStorage), na danym urządzeniu i w danej przeglądarce. W sekcji „Mój postęp” można go:
   - **wyeksportować** do pliku JSON (`cbtest-postep-RRRR-MM-DD.json`), np. jako kopię zapasową albo żeby przenieść go na inne urządzenie,
@@ -39,8 +39,9 @@ style.css      wygląd (kolory w zmiennych na górze pliku)
 app.js         logika testu (w tym miernik w logo)
 favicon.svg    ikona karty przeglądarki
 dane/          po jednym pliku z pytaniami na przedmiot
-  Afekt.js  Diagn.js  Konc.js  OCD.js  PTSD.js  Relaks.js
-  Schizo.js Seks.js   Somat.js Superw.js ZabOdz.js
+  Afekt.js  Diagn.js  Dzieci.js Grupa.js  Konc.js  Lek.js
+  OCD.js    PTSD.js  Psychopat.js Relaks.js Schizo.js Seks.js
+  Somat.js  Superw.js TBeh.js  TPozn.js  Wstep.js ZabOdz.js
 fonts/         Zmianologica Sans (woff2, okrojone do znaków łacińskich i polskich)
 ```
 
@@ -66,9 +67,9 @@ CBT.dodaj("OCD", [
 ### Nowy przedmiot
 
 1. Utwórz plik `dane/Nazwa.js` w powyższym formacie, z `CBT.dodaj("Nazwa", [...])`.
-2. Dopisz w `index.html` linię `<script src="dane/Nazwa.js"></script>` przed `CBT.start()`.
+2. Dopisz w `index.html` linię `<script src="dane/Nazwa.js?v=N"></script>` przed `CBT.start()`. Przy każdej publikacji podbij `?v=N` we wszystkich linkach do skryptów i CSS, żeby telefony nie trzymały starej wersji z pamięci podręcznej.
 3. Opcjonalnie dodaj pełną nazwę i skrót na kafelku w obiekcie `PRZEDMIOTY` na górze `app.js` (inaczej wyświetli się kod przedmiotu).
 
 ## Źródła pytań
 
-Wszystkie pytania powstały wyłącznie na podstawie materiałów z kursu; źródłem jest nazwa pliku. Liczba pytań w przedmiocie zależy od objętości materiału: Superw i Konc mają go najmniej, więc mają mniej pytań.
+Wszystkie pytania powstały wyłącznie na podstawie materiałów z kursu; źródłem jest nazwa pliku. Liczba pytań w przedmiocie zależy od objętości materiału: Superw, Konc i Grupa mają go najmniej, więc mają mniej pytań.
